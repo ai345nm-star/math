@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学选择题小测试</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Microsoft YaHei", sans-serif; background: #f0f4ff; color: #222; padding: 20px; }
+  .wrap { max-width: 720px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 28px; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+  h1 { text-align: center; font-size: 24px; margin-bottom: 6px; color: #3355cc; }
+  .tip { text-align: center; color: #888; margin-bottom: 24px; }
+  .q { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px dashed #ddd; }
+  .q-title { font-size: 17px; margin-bottom: 12px; }
+  .opt { display: block; padding: 10px 14px; margin: 8px 0; border: 1px solid #d6deef; border-radius: 10px; cursor: pointer; background: #fafcff; }
+  .opt:hover { background: #eef3ff; }
+  .opt input { margin-right: 8px; }
+  button { display: block; width: 100%; padding: 14px; font-size: 18px; border: none; border-radius: 12px; background: #3355cc; color: #fff; cursor: pointer; margin-top: 10px; }
+  button:hover { background: #2744a8; }
+  .result { margin-top: 22px; padding: 18px; border-radius: 12px; text-align: center; font-size: 20px; display: none; }
+  .pass { background: #e8f9ee; color: #1a9a4c; }
+  .fail { background: #fff0f0; color: #d34a4a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>数学选择题小测试</h1>
+  <p class="tip">一共 10 题，选完点下方按钮提交</p>
+  <div id="quiz"></div>
+  <button onclick="checkAnswer()">提交答案</button>
+  <div id="result" class="result"></div>
+</div>
+
+<script>
+// 题目：question 题干，options 选项，answer 正确选项下标(0=A)
+const questions = [
+  { question: "1. 12 + 8 = ?", options: ["18", "20", "21", "22"], answer: 1 },
+  { question: "2. 7 × 6 = ?", options: ["36", "42", "48", "54"], answer: 1 },
+  { question: "3. 36 ÷ 4 = ?", options: ["8", "9", "10", "12"], answer: 1 },
+  { question: "4. 15 - 9 = ?", options: ["5", "6", "7", "8"], answer: 1 },
+  { question: "5. 9 × 9 = ?", options: ["72", "81", "90", "99"], answer: 1 },
+  { question: "6. 24 + 17 = ?", options: ["39", "40", "41", "42"], answer: 2 },
+  { question: "7. 48 ÷ 6 = ?", options: ["6", "7", "8", "9"], answer: 2 },
+  { question: "8. 13 × 3 = ?", options: ["26", "36", "39", "43"], answer: 2 },
+  { question: "9. 100 - 47 = ?", options: ["53", "54", "63", "67"], answer: 0 },
+  { question: "10. 5 × 8 + 4 = ?", options: ["40", "42", "44", "48"], answer: 2 }
+];
+
+const letters = ["A", "B", "C", "D"];
+const quizBox = document.getElementById("quiz");
+
+// 渲染题目
+questions.forEach(function (q, qi) {
+  const div = document.createElement("div");
+  div.className = "q";
+  let html = '<div class="q-title">' + q.question + "</div>";
+  q.options.forEach(function (opt, oi) {
+    html += '<label class="opt"><input type="radio" name="q' + qi + '" value="' + oi + '">' + letters[oi] + ". " + opt + "</label>";
+  });
+  div.innerHTML = html;
+  quizBox.appendChild(div);
+});
+
+// 判分
+function checkAnswer() {
+  let right = 0;
+  let unanswered = 0;
+  questions.forEach(function (q, qi) {
+    const picked = document.querySelector('input[name="q' + qi + '"]:checked');
+    if (!picked) { unanswered++; return; }
+    if (Number(picked.value) === q.answer) right++;
+  });
+
+  const resultBox = document.getElementById("result");
+  resultBox.style.display = "block";
+  if (unanswered > 0) {
+    resultBox.className = "result fail";
+    resultBox.textContent = "还有 " + unanswered + " 题没做，请全部选完再提交。";
+  } else if (right === 10) {
+    resultBox.className = "result pass";
+    resultBox.textContent = "🎉 你全部答对了！";
+  } else {
+    resultBox.className = "result fail";
+    resultBox.textContent = "答对 " + right + " / 10 题，再加油试试！";
+  }
+}
+</script>
+</body>
+</html>
